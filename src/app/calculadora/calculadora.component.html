@@ -1,0 +1,36 @@
+<main class="page">
+  <section class="calculator" aria-labelledby="calculator-title">
+    <h1 id="calculator-title">Calculadora</h1>
+
+    <div class="screen" aria-live="polite" aria-atomic="true">
+      <output class="display" aria-label="Resultado">{{ display() }}</output>
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+    </div>
+
+    <div class="keypad" aria-label="Teclado de la calculadora">
+      <button class="clear" type="button" (click)="clear()" aria-label="Borrar todo">C</button>
+      <button class="operator" type="button" (click)="chooseOperator('÷')" aria-label="Dividir">÷</button>
+      <button class="operator" type="button" (click)="chooseOperator('×')" aria-label="Multiplicar">×</button>
+      <button class="operator" type="button" (click)="chooseOperator('−')" aria-label="Restar">−</button>
+
+      <button type="button" (click)="inputDigit('7')">7</button>
+      <button type="button" (click)="inputDigit('8')">8</button>
+      <button type="button" (click)="inputDigit('9')">9</button>
+      <button class="operator" type="button" (click)="chooseOperator('+')" aria-label="Sumar">+</button>
+
+      <button type="button" (click)="inputDigit('4')">4</button>
+      <button type="button" (click)="inputDigit('5')">5</button>
+      <button type="button" (click)="inputDigit('6')">6</button>
+      <button class="equals" type="button" (click)="calculateResult()" aria-label="Obtener resultado">=</button>
+
+      <button type="button" (click)="inputDigit('1')">1</button>
+      <button type="button" (click)="inputDigit('2')">2</button>
+      <button type="button" (click)="inputDigit('3')">3</button>
+
+      <button class="zero" type="button" (click)="inputDigit('0')">0</button>
+      <button type="button" (click)="inputDecimal()" aria-label="Punto decimal">.</button>
+    </div>
+  </section>
+</main>
